@@ -1,0 +1,11 @@
+node_modules/
+dist/
+src-tauri/target/
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
+.DS_Store
+*.log
+.vscode/*
+!.vscode/extensions.json
+fixtures/Campania_1.xlsx
