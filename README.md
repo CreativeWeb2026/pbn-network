@@ -72,7 +72,7 @@ The generated installers are written under:
 
 The workflow at `.github/workflows/release-windows.yml` runs on `windows-latest` for every `v*` tag. It verifies the frontend and Rust backend, builds the NSIS `.exe` and WiX `.msi`, creates or updates the matching GitHub Release, and uploads both installers.
 
-The tag must match the version in `package.json`, `src-tauri/tauri.conf.json`, and `src-tauri/Cargo.toml`.
+The workflow accepts stable `vMAJOR.MINOR.PATCH` tags. The tag must match the version in `package.json`, `src-tauri/tauri.conf.json`, and `src-tauri/Cargo.toml`.
 
 ```bash
 git tag v0.1.0
