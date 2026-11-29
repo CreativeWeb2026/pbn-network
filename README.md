@@ -14,8 +14,8 @@ This is a Tauri desktop application, not a web application. It is not intended t
 
 1. Open [GitHub Releases](https://github.com/CreativeWeb2026/pbn-network/releases/latest).
 2. Download one of the Windows installers:
-   - `PBN Network_<version>_x64-setup.exe` — recommended NSIS installer for most users.
-   - `PBN Network_<version>_x64_en-US.msi` — Windows Installer package, useful for managed deployment.
+   - `PBN.Network_<version>_x64-setup.exe` — recommended NSIS installer for most users.
+   - `PBN.Network_<version>_x64_en-US.msi` — Windows Installer package, useful for managed deployment.
 3. Run the downloaded file and follow the installer prompts.
 4. Start **PBN Network** from the Start menu.
 
