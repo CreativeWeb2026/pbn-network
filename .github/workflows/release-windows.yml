@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag (must match the app version, for example v0.1.0)"
+        description: "Existing stable release tag (must match the app version, for example v0.1.0)"
         required: true
         type: string
 
@@ -28,7 +28,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/tags/{0}', inputs.tag) || github.ref }}
 
       - name: Resolve and validate release version
         id: release
@@ -39,8 +39,8 @@ jobs:
           REF_NAME: ${{ github.ref_name }}
         run: |
           $tag = if ($env:EVENT_NAME -eq "workflow_dispatch") { $env:INPUT_TAG } else { $env:REF_NAME }
-          if ($tag -notmatch '^v\d+\.\d+\.\d+([-.][0-9A-Za-z.-]+)?$') {
-            throw "Release tag '$tag' must use semantic versioning, for example v0.1.0."
+          if ($tag -notmatch '^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$') {
+            throw "Release tag '$tag' must be a stable semantic version such as v0.1.0."
           }
 
           $packageVersion = (Get-Content package.json -Raw | ConvertFrom-Json).version
@@ -52,9 +52,13 @@ jobs:
             throw "Version mismatch: tag=$tag, package.json=$packageVersion, tauri.conf.json=$tauriVersion, Cargo.toml=$cargoVersion. Expected tag $expectedTag."
           }
 
-          $commit = (git rev-parse HEAD).Trim()
+          $headCommit = (git rev-parse HEAD).Trim()
+          $tagCommit = (git rev-parse "$tag^{commit}").Trim()
+          if ($headCommit -ne $tagCommit) {
+            throw "Tag integrity check failed: checked-out commit $headCommit does not match $tag ($tagCommit)."
+          }
+
           "tag=$tag" >> $env:GITHUB_OUTPUT
-          "commit=$commit" >> $env:GITHUB_OUTPUT
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -95,6 +99,5 @@ jobs:
             These installers are not code-signed. Download them only from this repository's Releases page; Windows SmartScreen may display an "Unknown publisher" warning.
           releaseDraft: false
           prerelease: false
-          releaseCommitish: ${{ steps.release.outputs.commit }}
           generateReleaseNotes: true
           includeUpdaterJson: false
