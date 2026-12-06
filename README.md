@@ -23,7 +23,7 @@ No Node.js or Rust is required for day-to-day use. Install from a GitHub Release
 
 The release is currently unsigned. Windows SmartScreen may show an "Unknown publisher" warning. Verify that the installer was downloaded from this repository's Releases page before choosing **More info → Run anyway**.
 
-Current packaged release: [v0.1.0](https://github.com/CreativeWeb2026/pbn-network/releases/tag/v0.1.0).
+Current packaged release: [v0.1.2](https://github.com/CreativeWeb2026/pbn-network/releases/tag/v0.1.2).
 
 ## First run
 
