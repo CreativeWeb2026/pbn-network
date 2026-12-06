@@ -15,8 +15,10 @@ import type {
 
 type ApiSurface = {
   vaultStatus: () => Promise<VaultStatus>;
-  vaultInitialize: (password: string) => Promise<void>;
-  vaultUnlock: (password: string) => Promise<void>;
+  vaultInitialize: (password: string, remember?: boolean) => Promise<void>;
+  vaultUnlock: (password: string, remember?: boolean) => Promise<void>;
+  vaultUnlockRemembered: () => Promise<boolean>;
+  vaultForgetRemembered: () => Promise<void>;
   vaultLock: () => Promise<void>;
   listCampaigns: () => Promise<Campaign[]>;
   getCampaign: (id: number) => Promise<Campaign>;
@@ -131,9 +133,12 @@ type ApiSurface = {
 
 const tauriApi: ApiSurface = {
   vaultStatus: () => invoke<VaultStatus>("vault_status"),
-  vaultInitialize: (password: string) =>
-    invoke<void>("vault_initialize", { password }),
-  vaultUnlock: (password: string) => invoke<void>("vault_unlock", { password }),
+  vaultInitialize: (password: string, remember = false) =>
+    invoke<void>("vault_initialize", { password, remember }),
+  vaultUnlock: (password: string, remember = false) =>
+    invoke<void>("vault_unlock", { password, remember }),
+  vaultUnlockRemembered: () => invoke<boolean>("vault_unlock_remembered"),
+  vaultForgetRemembered: () => invoke<void>("vault_forget_remembered"),
   vaultLock: () => invoke<void>("vault_lock"),
 
   listCampaigns: () => invoke<Campaign[]>("list_campaigns"),

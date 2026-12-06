@@ -28,15 +28,16 @@ Current packaged release: [v0.1.0](https://github.com/CreativeWeb2026/pbn-networ
 ## First run
 
 1. Launch **PBN Network**.
-2. On first launch the app asks you to **create a master password** (minimum 8 characters, with confirmation). Remember it — it unlocks the vault on every later start and is never stored in plain text.
-3. After unlock, use the sidebar:
+2. On first launch the app asks you to **create a master password** (minimum 8 characters, with confirmation). Remember it — it unlocks the vault on every later start and is never stored in SQLite or the UI in plain text.
+3. Optionally check **Remember on this device** to store the master password in the **OS keychain** (Windows Credential Manager). This is off by default. Later launches then auto-unlock when a saved credential exists. Use **Forget saved password** on the unlock screen to clear it from the keychain.
+4. After unlock, use the sidebar:
    - **Campaigns** — list and open campaigns / lots / articles
    - **Accounts vault** — platforms and accounts; copy username/password after unlock
    - **Excel import** — bring in a campaign workbook
    - **Postează + leagă** — record a publish on site A, then a link from site B → A
-4. Use **Lock vault** in the sidebar when you leave the desk.
+5. Use **Lock vault** in the sidebar when you leave the desk. Locking clears the in-memory key only; a remembered OS keychain credential (if any) remains until you forget it.
 
-Later launches show **Unlock vault** instead of create. Wrong password fails closed; the SQLite file stays on this machine only.
+Later launches show **Unlock vault** instead of create (or auto-unlock when remember is enabled). Wrong password fails closed; the SQLite file stays on this machine only.
 
 ## Import Excel
 

@@ -164,6 +164,30 @@ label {
   color: var(--muted);
 }
 
+label.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+}
+
+label.checkbox-row input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--accent, #0f6e63);
+  cursor: pointer;
+}
+
+.gate-hint {
+  margin: -0.35rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
 .shell {
   display: grid;
   grid-template-columns: var(--sidebar-w) 1fr;

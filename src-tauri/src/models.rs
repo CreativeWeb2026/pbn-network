@@ -120,6 +120,8 @@ pub struct ImportSummary {
 pub struct VaultStatus {
     pub initialized: bool,
     pub unlocked: bool,
+    /// True when a master password is stored in the OS keychain for this device.
+    pub remembered: bool,
 }
 
 #[derive(Debug, Clone, Deserialize)]
