@@ -70,7 +70,7 @@ export function LinkGraphView({ campaignId, lotId }: Props) {
                   y1={a.y}
                   x2={b.x}
                   y2={b.y}
-                  stroke={e.status === "done" ? "#3dba7e" : "#6b7f74"}
+                  stroke={e.status === "done" ? "#0f6e63" : "#8a9bab"}
                   strokeWidth={2}
                   markerEnd="url(#arrow)"
                 />
@@ -86,7 +86,7 @@ export function LinkGraphView({ campaignId, lotId }: Props) {
               refY="3"
               orient="auto"
             >
-              <path d="M0,0 L6,3 L0,6 Z" fill="#3dba7e" />
+              <path d="M0,0 L6,3 L0,6 Z" fill="#0f6e63" />
             </marker>
           </defs>
         </svg>

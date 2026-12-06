@@ -103,20 +103,24 @@ export function CampaignDetailPage() {
           </p>
         </div>
         <div className="actions">
-          <button
-            className={tab === "articles" ? "primary" : ""}
-            onClick={() => setTab("articles")}
-          >
-            Articles
-          </button>
-          <button
-            className={tab === "graph" ? "primary" : ""}
-            onClick={() => setTab("graph")}
-          >
-            Link graph
-          </button>
+          <div className="segmented">
+            <button
+              className={tab === "articles" ? "active" : ""}
+              onClick={() => setTab("articles")}
+              type="button"
+            >
+              Articles
+            </button>
+            <button
+              className={tab === "graph" ? "active" : ""}
+              onClick={() => setTab("graph")}
+              type="button"
+            >
+              Link graph
+            </button>
+          </div>
           <Link to={`/post-link?campaignId=${campaign.id}`}>
-            <button>Postează + leagă</button>
+            <button type="button">Postează + leagă</button>
           </Link>
         </div>
       </div>
