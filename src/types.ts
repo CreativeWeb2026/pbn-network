@@ -1,6 +1,8 @@
 export type VaultStatus = {
   initialized: boolean;
   unlocked: boolean;
+  /** Master password saved in the OS keychain for this device. */
+  remembered: boolean;
 };
 
 export type Campaign = {

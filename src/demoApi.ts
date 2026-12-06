@@ -156,7 +156,12 @@ const links: Link[] = [
   },
 ];
 
-let vault: VaultStatus = { initialized: true, unlocked: false };
+let vault: VaultStatus = {
+  initialized: true,
+  unlocked: false,
+  remembered: false,
+};
+let rememberedPassword: string | null = null;
 let nextId = 200;
 
 function delay<T>(value: T): Promise<T> {
@@ -164,14 +169,25 @@ function delay<T>(value: T): Promise<T> {
 }
 
 export const demoApi = {
-  vaultStatus: () => delay({ ...vault }),
-  vaultInitialize: async (password: string) => {
+  vaultStatus: () => delay({ ...vault, remembered: rememberedPassword !== null }),
+  vaultInitialize: async (password: string, remember = false) => {
     if (password.length < 8) throw new Error("Master password must be at least 8 characters");
-    vault = { initialized: true, unlocked: true };
+    if (remember) rememberedPassword = password;
+    vault = { initialized: true, unlocked: true, remembered: rememberedPassword !== null };
   },
-  vaultUnlock: async (password: string) => {
+  vaultUnlock: async (password: string, remember = false) => {
     if (!password) throw new Error("Password required");
-    vault = { ...vault, unlocked: true };
+    if (remember) rememberedPassword = password;
+    vault = { ...vault, unlocked: true, remembered: rememberedPassword !== null };
+  },
+  vaultUnlockRemembered: async () => {
+    if (!rememberedPassword) return false;
+    vault = { ...vault, unlocked: true, remembered: true };
+    return true;
+  },
+  vaultForgetRemembered: async () => {
+    rememberedPassword = null;
+    vault = { ...vault, remembered: false };
   },
   vaultLock: async () => {
     vault = { ...vault, unlocked: false };

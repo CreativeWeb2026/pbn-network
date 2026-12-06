@@ -1,6 +1,7 @@
 mod commands;
 mod db;
 mod error;
+mod keychain;
 mod models;
 mod state;
 mod vault;
@@ -21,6 +22,8 @@ pub fn run() {
             let db_path = app_dir.join("pbn.sqlite3");
             let conn = db::open_db(&db_path)?;
             let state = AppState::new(db_path, conn);
+            // Auto-unlock when the user opted into OS keychain remember.
+            try_auto_unlock(&state);
             app.manage(state);
             Ok(())
         })
@@ -28,6 +31,8 @@ pub fn run() {
             commands::vault_status,
             commands::vault_initialize,
             commands::vault_unlock,
+            commands::vault_unlock_remembered,
+            commands::vault_forget_remembered,
             commands::vault_lock,
             commands::list_campaigns,
             commands::get_campaign,
@@ -63,4 +68,28 @@ pub fn run() {
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
+}
+
+fn try_auto_unlock(state: &std::sync::Arc<AppState>) {
+    use zeroize::Zeroize;
+
+    let mut password = match keychain::load_master_password() {
+        Ok(Some(p)) => p,
+        _ => return,
+    };
+    {
+        let conn = state.conn.lock();
+        if vault::is_initialized(&conn).unwrap_or(false) {
+            match vault::unlock(&conn, &password) {
+                Ok(key) => {
+                    drop(conn);
+                    state.set_vault(Some(key));
+                }
+                Err(_) => {
+                    let _ = keychain::forget_master_password();
+                }
+            }
+        }
+    }
+    password.zeroize();
 }
