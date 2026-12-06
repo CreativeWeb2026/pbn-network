@@ -89,12 +89,17 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
+          projectPath: .
+          # Matches src-tauri/tauri.conf.json bundle.targets: msi + nsis (.exe)
+          args: --bundles msi,nsis
           tagName: ${{ steps.release.outputs.tag }}
           releaseName: PBN Network ${{ steps.release.outputs.tag }}
           releaseBody: |
             Windows desktop release for PBN Network.
 
-            Download the `.exe` NSIS installer for the standard per-user installation or the `.msi` package for Windows Installer deployment.
+            Download the `.exe` NSIS installer (`PBN.Network_*_x64-setup.exe`) for the standard per-user installation or the `.msi` package (`PBN.Network_*_x64_en-US.msi`) for Windows Installer deployment.
+
+            First run: create a master password (min 8 characters) to unlock the local vault, then import Excel and use Postează + leagă. No Node.js is required after install.
 
             These installers are not code-signed. Download them only from this repository's Releases page; Windows SmartScreen may display an "Unknown publisher" warning.
           releaseDraft: false
