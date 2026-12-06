@@ -27,10 +27,16 @@ export default function App() {
     return (
       <div className="gate">
         <div className="gate-card">
+          <div className="brand" style={{ marginBottom: "0.75rem" }}>
+            <span className="brand-mark" aria-hidden>
+              P
+            </span>
+            PBN <span>Network</span>
+          </div>
           <h1>Backend unavailable</h1>
           <p className="muted">
             This UI talks to the Tauri SQLite backend. Run with{" "}
-            <code>npm run tauri dev</code>.
+            <code>npm run tauri:dev</code>.
           </p>
           <div className="error">{error}</div>
         </div>

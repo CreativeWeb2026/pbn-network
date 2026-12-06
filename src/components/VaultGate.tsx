@@ -42,11 +42,14 @@ export function VaultGate({ status, onUnlocked }: Props) {
       <form className="gate-card stack" onSubmit={submit}>
         <div>
           <div className="brand">
+            <span className="brand-mark" aria-hidden>
+              P
+            </span>
             PBN <span>Network</span>
           </div>
           <h1>{status.initialized ? "Unlock vault" : "Create master password"}</h1>
           <p className="muted">
-            Local SQLite database. Account passwords are encrypted with a key
+            Local SQLite workspace. Account passwords are encrypted with a key
             derived from your master password.
           </p>
         </div>

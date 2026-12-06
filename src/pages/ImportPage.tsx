@@ -64,8 +64,9 @@ export function ImportPage() {
       {error && <div className="error">{error}</div>}
 
       <div className="panel stack">
+        <h2>Workbook</h2>
         <div className="actions">
-          <button className="primary" onClick={pickFile}>
+          <button className="primary" onClick={pickFile} type="button">
             Choose .xlsx
           </button>
         </div>
@@ -83,7 +84,7 @@ export function ImportPage() {
             ))}
           </select>
         </label>
-        <button onClick={runImport} disabled={!path || busy}>
+        <button onClick={runImport} disabled={!path || busy} type="button">
           {busy ? "Importing…" : "Import sheet"}
         </button>
       </div>
